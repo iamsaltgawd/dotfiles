@@ -1,0 +1,10 @@
+[Unit]
+Description=Touchpad edge gestures (brightness / volume)
+
+[Service]
+ExecStart=/usr/local/bin/edge-gestures
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

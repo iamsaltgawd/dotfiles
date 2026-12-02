@@ -1,0 +1,17 @@
+alias buildbox='podman run --rm -it -v ~/build:/work:z,U buildbox bash'
+
+
+# zypper aliases
+
+alias zyp="sudo zypper"
+alias zypref="sudo zypper refresh"
+alias zypdup="sudo zypper dup"
+alias zypin="sudo zypper install"
+alias zyprm="sudo zypper remove -u"
+alias zypse="sudo zypper search"
+alias zyprep="sudo zypper repos"
+
+# bluetooth
+alias bton='sudo systemctl start bluetooth && sudo /usr/sbin/rfkill unblock bluetooth'
+alias btoff='sudo /usr/sbin/rfkill block bluetooth && sudo systemctl stop bluetooth'
+
