@@ -1,0 +1,55 @@
+$bg:     #000000;
+$line:   #1c1c1c;
+$fg:     #d0d0d0;
+$dim:    #5c5c5c;
+$accent: #33ccff;
+$red:    #d75f5f;
+
+* {
+  all: unset;
+  font-family: "Inconsolata", monospace;
+  font-size: 15px;
+  color: $fg;
+}
+
+.drawer {
+  background-color: $bg;
+  border-right: 1px solid $line;
+  padding: 28px 24px;
+}
+
+.clock .hm  { font-size: 56px; font-weight: bold; }
+.clock .sec { font-size: 22px; color: $accent; margin-top: 8px; margin-left: 2px; }
+.day        { color: $dim; margin-top: -14px; }
+
+.cal               { padding: 2px; }
+.cal.header        { color: $fg; }
+.cal.button        { color: $dim; }
+.cal:selected      { color: $bg; background-color: $accent; }
+.cal:indeterminate { color: #2e2e2e; }
+
+.section { border-top: 1px solid $line; padding-top: 16px; }
+
+.level .name       { min-width: 36px; color: $dim; }
+.level .name:hover { color: $fg; }
+.level .num        { min-width: 40px; }
+.level.muted .name,
+.level.muted .num  { color: $red; }
+
+.bar trough    { min-height: 4px; background-color: $line; }
+.bar highlight { min-height: 4px; background-color: $fg; }
+.bar slider    { min-width: 0; min-height: 0; }
+.level.muted .bar highlight { background-color: $dim; }
+
+.kv .k            { min-width: 48px; color: $dim; }
+.kv.dim .v        { color: $dim; }
+.kv.low .v        { color: $red; }
+.kv .toggle:hover .k { color: $fg; }
+.kv .open:hover .v   { color: $accent; }
+
+.prof       { padding: 2px 10px; color: $dim; border: 1px solid $line; }
+.prof:hover { color: $fg; }
+.prof.on    { color: $bg; background-color: $accent; border-color: $accent; }
+
+tooltip       { background-color: $bg; border: 1px solid $line; }
+tooltip label { padding: 4px 8px; }

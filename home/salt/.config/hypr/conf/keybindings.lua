@@ -9,7 +9,7 @@ local shot = [[hyprpicker -r -z & sleep 0.2; grim -s 1.5 -g "$(slurp)" - | wl-co
 local terminal    = "ghostty"
 local fileManager = "dolphin"      -- TODO
 local menu        = "fuzzel" 
-local sidebar     = "eww open --toggle sidebar"
+local sidebar     = "eww open --toggle drawer"
 local browser     = "flatpak run app.zen_browser.zen"
 
 ---- APPS ----

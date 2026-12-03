@@ -1,0 +1,93 @@
+(defpoll hm  :interval "1s"  "date +%H%M")
+(defpoll sec :interval "1s"  "date +%S")
+(defpoll day :interval "60s" "date '+%a %-d %b %Y'")
+
+(deflisten audio
+  :initial "{\"sink\":{\"vol\":0,\"muted\":false},\"source\":{\"vol\":0,\"muted\":false}}"
+  "~/.config/eww/scripts/audio.sh")
+
+(defpoll bright :interval "2s"
+  "brightnessctl -m | cut -d, -f4 | tr -d %")
+(defpoll wifi :interval "10s" "~/.config/eww/scripts/wifi.sh")
+(defpoll bt :interval "5s"
+  "/usr/sbin/rfkill list bluetooth | grep -q 'Soft blocked: yes' && echo off || echo on")
+(defpoll profile :interval "10s"
+  "busctl get-property --system net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile 2>/dev/null | awk -F'\"' '{print $2}'")
+
+(defwidget level [name value muted onclick onchange]
+  (box :class "level ${muted ? 'muted' : ''}" :space-evenly false :spacing 10
+    (button :class "name" :onclick onclick
+      (label :xalign 0 :text name))
+    (scale :class "bar" :hexpand true :min 0 :max 101 :round-digits 0
+           :value value :onchange onchange)
+    (label :class "num" :xalign 1 :text {muted ? "mute" : "${value}"})))
+
+(defwidget kv [k v cls onclick]
+  (button :class "kv ${cls}" :onclick onclick
+    (box :space-evenly false
+      (label :class "k" :xalign 0 :text k)
+      (label :class "v" :xalign 0 :text v))))
+
+(defwidget switch [k v cls ontoggle onopen]
+  (box :class "kv ${cls}" :space-evenly false
+    (button :class "toggle" :onclick ontoggle
+      (label :class "k" :xalign 0 :text k))
+    (button :class {onopen == "" ? "" : "open"} :onclick onopen
+      (label :class "v" :xalign 0 :text v))))
+
+(defwidget prof [id text]
+  (button :class "prof ${profile == id ? 'on' : ''}"
+          :onclick "busctl set-property --system net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile s ${id} && eww update profile=${id}"
+    text))
+
+(defwidget drawer-content []
+  (box :class "drawer" :orientation "v" :space-evenly false :spacing 20
+
+    (box :class "clock" :space-evenly false :halign "start"
+      (label :class "hm" :text hm)
+      (label :class "sec" :valign "start" :text sec))
+    (label :class "day" :xalign 0 :text day)
+
+    (calendar :class "cal")
+
+    (box :class "section" :orientation "v" :space-evenly false :spacing 8
+      (level :name "vol" :value {audio.sink.vol} :muted {audio.sink.muted}
+             :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+             :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%")
+      (level :name "mic" :value {audio.source.vol} :muted {audio.source.muted}
+             :onclick "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+             :onchange "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ {}%")
+      (level :name "lum" :value bright :muted false
+             :onclick ""
+             :onchange "brightnessctl -q set {}% && eww update bright={}"))
+
+    (box :class "section" :orientation "v" :space-evenly false :spacing 6
+      (switch :k "wifi" :v wifi :cls {wifi == "off" || wifi == "none" ? "dim" : ""}
+              :ontoggle "nmcli radio wifi ${wifi == 'off' ? 'on' : 'off'} && eww update wifi=${wifi == 'off' ? 'none' : 'off'}"
+              :onopen "NEWT_COLORS='root=white,black;window=white,black;border=gray,black;shadow=black,black;title=white,black;label=white,black;textbox=white,black;acttextbox=black,cyan;listbox=white,black;actlistbox=black,cyan;sellistbox=white,black;actsellistbox=black,cyan;button=black,cyan;actbutton=black,cyan;compactbutton=white,black;checkbox=white,black;actcheckbox=black,cyan;entry=white,black;disentry=gray,black;helpline=white,black;roottext=white,black;emptyscale=,black;fullscale=,cyan' ghostty --class=net.salt.wifi -e nmtui connect &")
+      (switch :k "bt" :v bt :cls {bt == "on" ? "" : "dim"}
+              :ontoggle "/usr/sbin/rfkill toggle bluetooth && eww update bt=${bt == 'on' ? 'off' : 'on'}"
+              :onopen "")
+      (kv :k "cpu"  :v "${round(EWW_CPU.avg, 0)}%" :cls "" :onclick "")
+      (kv :k "ram"  :v "${round(EWW_RAM.used_mem / 1073741824, 1)} / ${round(EWW_RAM.total_mem / 1073741824, 1)} G"
+          :cls "" :onclick ""))
+
+    (box :class "section" :orientation "v" :space-evenly false :spacing 10
+      (kv :k "bat"
+          :v "${EWW_BATTERY.BAT0.capacity}%${EWW_BATTERY.BAT0.status == 'Charging' ? '  charging' : ''}"
+          :cls {EWW_BATTERY.BAT0.capacity < 20 && EWW_BATTERY.BAT0.status != "Charging" ? "low" : ""}
+          :onclick "")
+      (box :class "profiles" :space-evenly false :spacing 6
+        (prof :id "power-saver" :text "save")
+        (prof :id "balanced"    :text "bal")
+        (prof :id "performance" :text "perf")))))
+
+(defwindow drawer
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px"
+                      :width "300px" :height "100%"
+                      :anchor "left center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (drawer-content))

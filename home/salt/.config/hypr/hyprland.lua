@@ -219,3 +219,11 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.window_rule({
+    name  = "wifi-picker",
+    match = { class = "^net\\.salt\\.wifi$" },
+    float  = true,
+    size   = "590 570",
+    center = true,
+})
