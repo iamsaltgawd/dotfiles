@@ -1,25 +1,16 @@
-[[ -s ~/.alias ]] && source ~/.alias
-
+# history
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
-setopt share_history hist_ignore_dups hist_ignore_space
+setopt share_history hist_ignore_dups hist_ignore_space no_beep
 
+# completion
 autoload -Uz compinit && compinit
-compdef _zypper zyp
-compdef _zypper zypref
-compdef _zypper zypdup
-compdef _zypper zypin
-compdef _zypper zyprm
-compdef _zypper zypse
-compdef _zypper zyprep
-
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
-alias ls='ls --color=auto'
-
+# keys
 bindkey -e
 bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
@@ -31,6 +22,7 @@ bindkey '^[[F'    end-of-line
 
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
 
+# prompt
 autoload -Uz vcs_info
 precmd() { vcs_info }
 zstyle ':vcs_info:git:*' formats ' %F{8}(%b)%f'
@@ -38,6 +30,29 @@ setopt prompt_subst
 
 PROMPT='%(?.%F{2}.%F{1})%(!.#.λ)%f '
 RPROMPT='%F{8}%~%f${vcs_info_msg_0_}'
+
+# aliases
+alias ls='ls --color=auto'
+alias ssh='TERM=xterm-256color ssh'
+alias buildbox='podman run --rm -it -v ~/build:/work:z,U buildbox bash'
+
+alias zyp="sudo zypper"
+alias zypref="sudo zypper refresh"
+alias zypdup="sudo zypper dup"
+alias zypin="sudo zypper install"
+alias zyprm="sudo zypper remove -u"
+alias zypse="zypper search"
+alias zyprep="zypper repos"
+
+# functions
+rimworld() {
+  sudo setsebool selinuxuser_execheap 1
+  {
+    firejail --profile=rimworld "$HOME/Games/RimWorld/RimWorldLinux"
+  } always {
+    sudo setsebool selinuxuser_execheap 0
+  }
+}
 
 vm() {
   local -x LIBVIRT_DEFAULT_URI=qemu:///system
