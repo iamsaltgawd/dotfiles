@@ -1,7 +1,7 @@
-require("conf/monitors")
-require("conf/keybindings")
-require("conf/exec")
-require("conf/workspaces")
+require("monitors")
+require("keybindings")
+require("exec")
+require("workspaces")
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
