@@ -51,5 +51,14 @@ $red:    #d75f5f;
 .prof:hover { color: $fg; }
 .prof.on    { color: $bg; background-color: $accent; border-color: $accent; }
 
+.osd            { background-color: $bg; border: 1px solid $line; padding: 10px 16px; }
+.osd .name      { min-width: 32px; color: $dim; }
+.osd .num       { min-width: 36px; }
+.osd.muted .name,
+.osd.muted .num { color: $red; }
+.osd .bar trough   { min-width: 0; }
+.osd .bar progress { min-height: 4px; background-color: $fg; }
+.osd.muted .bar progress { background-color: $dim; }
+
 tooltip       { background-color: $bg; border: 1px solid $line; }
 tooltip label { padding: 4px 8px; }

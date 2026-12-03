@@ -82,6 +82,23 @@
         (prof :id "balanced"    :text "bal")
         (prof :id "performance" :text "perf")))))
 
+(defvar osd_kind "vol")
+(defvar osd_val 0)
+(defvar osd_muted false)
+
+(defwindow osd
+  :monitor 0
+  :geometry (geometry :x "0px" :y "80px"
+                      :width "280px" :height "44px"
+                      :anchor "bottom center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (box :class "osd ${osd_muted ? 'muted' : ''}" :space-evenly false :spacing 12
+    (label :class "name" :xalign 0 :text osd_kind)
+    (progress :class "bar" :hexpand true :valign "center" :value osd_val)
+    (label :class "num" :xalign 1 :text {osd_muted ? "mute" : "${osd_val}"})))
+
 (defwindow drawer
   :monitor 0
   :geometry (geometry :x "0px" :y "0px"
