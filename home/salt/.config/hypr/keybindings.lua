@@ -6,7 +6,7 @@ local mainMod = "SUPER"
 
 ---- PROGRAMS ----
 local shot = [[hyprpicker -r -z & sleep 0.2; grim -s 1.5 -g "$(slurp)" - | wl-copy; kill $!]]
-local terminal    = "ghostty"
+local terminal    = "foot"
 local fileManager = "dolphin"      -- TODO
 local menu        = "fuzzel" 
 local sidebar     = "eww open --toggle drawer"

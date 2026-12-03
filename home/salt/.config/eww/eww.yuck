@@ -64,7 +64,7 @@
     (box :class "section" :orientation "v" :space-evenly false :spacing 6
       (switch :k "wifi" :v wifi :cls {wifi == "off" || wifi == "none" ? "dim" : ""}
               :ontoggle "nmcli radio wifi ${wifi == 'off' ? 'on' : 'off'} && eww update wifi=${wifi == 'off' ? 'none' : 'off'}"
-              :onopen "NEWT_COLORS='root=white,black;window=white,black;border=gray,black;shadow=black,black;title=white,black;label=white,black;textbox=white,black;acttextbox=black,cyan;listbox=white,black;actlistbox=black,cyan;sellistbox=white,black;actsellistbox=black,cyan;button=black,cyan;actbutton=black,cyan;compactbutton=white,black;checkbox=white,black;actcheckbox=black,cyan;entry=white,black;disentry=gray,black;helpline=white,black;roottext=white,black;emptyscale=,black;fullscale=,cyan' ghostty --class=net.salt.wifi -e nmtui connect &")
+              :onopen "NEWT_COLORS='root=white,default;window=white,default;border=gray,default;shadow=black,default;title=white,default;label=white,default;textbox=white,default;acttextbox=black,cyan;listbox=white,default;actlistbox=black,cyan;sellistbox=white,default;actsellistbox=black,cyan;button=black,cyan;actbutton=black,cyan;compactbutton=white,default;checkbox=white,default;actcheckbox=black,cyan;entry=white,default;disentry=gray,default;helpline=white,default;roottext=white,default;emptyscale=,default;fullscale=,cyan' foot --app-id=net.salt.wifi nmtui connect &")
       (switch :k "bt" :v bt :cls {bt == "on" ? "" : "dim"}
               :ontoggle "/usr/sbin/rfkill toggle bluetooth && eww update bt=${bt == 'on' ? 'off' : 'on'}"
               :onopen "")
