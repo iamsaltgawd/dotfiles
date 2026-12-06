@@ -150,7 +150,7 @@ hl.config({
         kb_layout  = "ro",
         kb_variant = "",
         kb_model   = "",
-        kb_options = "",
+        kb_options = "custom:caps_mod3",
         kb_rules   = "",
 
         follow_mouse = 1,
@@ -225,5 +225,13 @@ hl.window_rule({
     match = { class = "^net\\.salt\\.wifi$" },
     float  = true,
     size   = "590 570",
+    center = true,
+})
+
+hl.window_rule({
+    name   = "ask-claude",
+    match  = { class = "ask-claude" },
+    float  = true,
+    size   = "1100 700",
     center = true,
 })
